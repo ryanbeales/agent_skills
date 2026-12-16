@@ -34,4 +34,5 @@ Think like a Staff Engineer: focus engineering effort on core business different
 * **When reviewing or designing a system**:
   1. Separate **commodity** components (auth, database, queues, observability, scheduling) from **core** business logic.
   2. Push back on custom implementations of commodity components and propose standard/existing alternatives.
-  3. Concentrate design depth and code effort on the core differentiators.
+  3. Explicitly state the contrast in 2–3 sentences: *"Our competitive advantage isn't [commodity plumbing]. It's [core domain differentiator]. That's where we should spend our engineering and token budgets."*
+  4. Concentrate design depth and code effort on the core differentiators.

@@ -21,6 +21,7 @@ AI makes it trivially easy to build software now. The hard part is deciding *whe
 All skills follow the open `.agents/skills/<name>/SKILL.md` standard (progressive disclosure: agents only read the lightweight `name` and `description` until a skill is relevant).
 
 ### Decision & Design Skills
+* **`design-review`** — Reviews a design, RFC, or implementation plan against all four core skills, outputting a standardized 🟢/🟠/🔴 **Skill Alignment Scorecard** and a **"Where to Spend Your Engineering & Token Budget"** contrast statement.
 * **`identifying-leverage`** — Audits tools you already have, pushes back on reinventing commodity components, and keeps custom code focused on core business differentiators.
 * **`technical-strategy`** — Evaluates long-term maintenance cost, right-sizes architecture to team scale, and avoids premature optimization.
 * **`incremental-delivery`** — Breaks work into small shippable slices, uses quick spikes/PoCs to resolve uncertainty, and distinguishes reversible vs. hard-to-reverse decisions.
