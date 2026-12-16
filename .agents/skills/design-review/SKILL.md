@@ -18,7 +18,7 @@ Evaluate a proposed design, architecture, or implementation plan against the fou
 
 3. **Evaluate Against All Four Skills**:
    * **Identifying Leverage**: Are we reusing existing tools and managed/OSS solutions, or rebuilding commodity plumbing?
-   * **Technical Strategy**: Is the architecture right-sized for current scale and team capacity? What is the ongoing maintenance, review, and operational burden?
+   * **Technical Strategy**: Is the architecture right-sized for current scale and team capacity? What is the ongoing maintenance, review, and operational burden (including docs and automation wrappers)?
    * **Incremental Delivery**: Are we shipping a small, verifiable MVP slice first, or building the end-state platform up front?
    * **Debugging Decisions**: Does the design address root causes and prevent invalid states upstream, or does it automate around symptoms and add special-case complexity?
 
@@ -35,7 +35,7 @@ Always start your review with these two sections before diving into detailed rec
 | **Incremental Delivery** | 🟢 Strong / 🟠 Partial / 🔴 Poor | One concise sentence explaining why |
 | **Debugging Decisions** | 🟢 Strong / 🟠 Partial / 🔴 Poor | One concise sentence explaining why |
 
-* Be direct and honest—do not default to 🟢 Strong when a proposal overbuilds or skips existing tools.
+* Be direct and honest—do not default to 🟢 Strong when a proposal overbuilds or skips existing tools. At the same time, remember **nothing is set in stone**: treat these skills as pragmatic inputs, not rigid dogma, when the team's context genuinely justifies an exception.
 
 ### 2. Where to Spend Your Engineering & Token Budget
 
