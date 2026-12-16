@@ -4,68 +4,50 @@
 
 # Organizational & Operational Agent Skills
 
-This is a set of skills and workflows to guide AI agents to build projects that better align with you or your organization's goals. It is based off my "Zen of the Staff Engineer" document published on [LinkedIn](https://www.linkedin.com/pulse/zen-staff-engineer-ryan-beales-7hsrc/).
+A portable set of [Agent Skills](https://agentskills.io/) that guide AI coding agents to build software aligned with your organization's goals, existing tools, and operational reality. Based on ["Zen of the Staff Engineer"](https://www.linkedin.com/pulse/zen-staff-engineer-ryan-beales-7hsrc/).
 
-The published article was intended to be a set of guiding principles for making decisions about what and how to build software. The goal is to keep operational and organizational context in mind when making decisions. Here I'm providing a set of skills and workflows to help AI agents follow the same principles.
+The original article outlines guiding principles for deciding *what* and *how* to build software with organizational and operational context in mind. This repository packages those principles as skills so AI agents apply the same judgment automatically.
 
-The TL;DR of the article is:
-- Does it align with your core business?: Consider the organization's value stream: does adding this project increase any metrics associated with the core business? (e.g., revenue, cost savings, user retention, etc.)
-- Buy vs. build: Prefer pre-built solutions over building your own. Even if an AI can generate it in seconds, it means the AI still has to maintain that code in perpetuity. Do you want to use your token budget for duplicating existing software? (Let _them_ use their token budget!)
-- Every line of code needs maintenance: A line of code still requires periodic review and maintenance; it doesn't matter if a human or AI is writing it. Tokens are expensive and we want to use them efficiently. `docker run redis` is _far_ simpler than duplicating Redis functionality.
+## Core Philosophy
 
-There are caveats to these points in the article, but for AI agents we don't need to worry so much. You might still need to have that context, but the intent of these skills and workflows is to corral the AI into making decisions that align with you and your organization's goals.
+* **Align with the core business**: Consider the organization's value stream—does this work move a metric that actually matters (revenue, cost savings, retention), or is it supporting infrastructure?
+* **Use what you already have, then buy before building**: Audit your existing stack and paid/managed tools first, then prefer established libraries or services over custom builds. Even if an agent can generate a replacement in minutes, you still have to review, verify, secure, and maintain that code in perpetuity. Let *someone else* spend their maintenance and token budget on commodity software.
+* **Code is cheap to generate, expensive to own**: Every line of code carries ongoing review, debugging, and upgrade cost—whether written by a human or an AI. `docker run redis` (or a managed service you already run) is *far* simpler than maintaining a bespoke clone.
 
-AI makes it exceptionally easy to build software now. But _should you?_ You probably don't need to rewrite Postgres as it already exists. You probably don't need to write a C compiler, because one already exists (a Feb 2026 topical example). We make the same decisions unconsciously when we choose to use a library instead of writing our own code, so let's make the AI do that too.
+AI makes it trivially easy to build software now. The hard part is deciding *whether you should*. Just because an agent can rewrite Postgres or build a C compiler from scratch doesn't mean you should. We make these buy-vs-build trade-offs instinctively when reaching for a library; these skills push AI agents to do the same.
 
-# Usage
+## Included Skills
 
-This is currently set up for Google Antigravity or Gemini-cli. The workflows and skills will work as-is in other tools but they just need to live in different directories.
+All skills follow the open `.agents/skills/<name>/SKILL.md` standard (progressive disclosure: agents only read the lightweight `name` and `description` until a skill is relevant).
 
-Here are examples of where skills and workflows typically live in popular AI tools (at the project level):
-- **Google Antigravity / Gemini-cli**: `.agent/skills/` and `.agent/workflows/`
-- **Claude Code**: `.claude/skills/` for skills and `CLAUDE.md` in the project root for general rules
-- **Cursor**: `.cursor/rules/` directory or a `.cursorrules` file in the project root
-- **GitHub Copilot**: `.github/copilot-instructions.md`
+### Decision & Design Skills
+* **`identifying-leverage`** — Audits tools you already have, pushes back on reinventing commodity components, and keeps custom code focused on core business differentiators.
+* **`technical-strategy`** — Evaluates long-term maintenance cost, right-sizes architecture to team scale, and avoids premature optimization.
+* **`incremental-delivery`** — Breaks work into small shippable slices, uses quick spikes/PoCs to resolve uncertainty, and distinguishes reversible vs. hard-to-reverse decisions.
+* **`debugging-decisions`** — Focuses on root causes over band-aids, avoids special-case "unicorn" code paths, and applies a scoped Boy Scout Rule.
 
-There are two workflows:
+### Context Interview Skills
+Instead of legacy workflow files, the context interviews are standard skills—you can invoke them directly as slash commands (e.g., `/interview-company-context`) or let an agent suggest them when context is missing. They also scan your repo first to pre-fill what's already obvious.
 
-## interview_company_context
+* **`interview-company-context`** — Generates `docs/company_context.md` covering core business, strategic focus, build-vs-buy stance, existing platforms/tools to leverage, cloud/IaC/CI/CD, observability, and compliance. Informs agents on *what and how to build*.
+* **`interview-operational-context`** — Generates `docs/operational_context.md` covering ownership, on-call/alerting, budget/scaling, release flow, secrets/PII, and environments. Informs agents on *how to run* what gets built.
 
-Launched with `/interview_company_context`
+## Usage
 
-This workflow will interview you to understand:
-- Your core business
-- Your strategic focus
-- Build vs. Buy strategy
-- Platform questions like: AWS vs GCP vs On-Prem
-- CI/CD platform
-- Monitoring platform
-- What does your local development environment look like? (_Everything_? Mocks/Stubs? Too large to fit on a laptop? etc.)
-- Are there any regulatory requirements? (GDPR, HIPAA, SOC2, etc.)
+### 1. Copy into a project (cross-agent standard)
+Copy `.agents/skills/` into the root of your repository. By late 2026, `.agents/skills/<name>/SKILL.md` is the shared convention recognized across major coding agents, including:
+* **Google Antigravity & Gemini CLI** (`.agents/skills/`)
+* **Claude Code** (`.agents/skills/` or `.claude/skills/`)
+* **Cursor** (`.agents/skills/` or `.cursor/skills/`)
+* **GitHub Copilot & Codex** (`.agents/skills/`)
 
-This will generate a `company_context.md` file in the `docs` directory which the skills can refer to. This informs the AI agents on how to _build_ projects.
+### 2. Install globally (reuse across all projects)
+Once you've generated `docs/company_context.md` and `docs/operational_context.md` (or if you want the skills available everywhere), you can place them in your agent's global skills directory:
+* **Google Antigravity / Gemini CLI**: `~/.gemini/config/skills/`
+* **Cross-agent / Codex / Cursor**: `~/.agents/skills/`
+* **Claude Code**: `~/.claude/skills/`
 
-## interview_operational_context
+### 3. On-demand design review (no install required)
+You can also reference this repository directly during a design or architecture review in any project:
 
-Launched with `/interview_operational_context`
-
-This workflow will interview you to understand:
-- Who looks after the software once it's built?
-- Who is responsible when it goes wrong?
-- Where do you send alerts and notifications?
-- Do we have any resource constraints (budget, CPU, memory, etc.)?
-- How do you handle sensitive data (e.g., secrets, PII, etc.)?
-- What does your release flow look like?
-
-This will generate a `operational_context.md` file in the `docs` directory which the skills can refer to. This informs the AI agents on how to _run_ projects.
-
-
-# Results
-
-The two generated documents and the skills can be generated once and used in multiple projects. Start with the files in this repo for a per-project contenxt, or you can then save them in your ai agents global context for skills to refer to.
-
-Here are examples of where global context and skills can be stored for popular AI tools:
-- **Google Antigravity / Gemini-cli**: `~/.gemini/antigravity/skills/` or the global workspace configuration directory
-- **Claude Code**: `~/.claude/skills/` for global skills and `~/.claude/CLAUDE.md` for global rules
-- **Cursor**: In the Cursor Settings under **General > Rules for AI**
-- **GitHub Copilot**: Custom instructions can be added locally in VS Code user settings or globally in your GitHub profile settings
+> *"I align my engineering decisions with `github.com/ryanbeales/agent_skills`. Given our latest design, can we walk through those skills to see if this matches what we should be doing—and whether we can use tools we already have?"*
