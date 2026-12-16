@@ -17,6 +17,7 @@ Think like a Staff Engineer: focus engineering effort on core business different
    * **Search First**: Look for mature libraries, managed services, or open-source tools before building from scratch.
    * **Don't Reinvent the Wheel**: If an existing solution covers 90% of the need, use it. Community maintenance and battle-tested edge-case handling are worth working around the remaining 10%.
    * **Standard over Custom**: Prefer industry-standard protocols and tools over bespoke implementations (e.g., OAuth2/OIDC providers over custom auth).
+   * **Reframe Unsolved Problems**: If nobody has solved your problem, check whether you're framing it in a non-standard way—changing the parameters so the problem fits an established pattern (or disappears entirely) is often better than a custom build.
 
 3. **Know the Core Business**:
    * **Focus on Differentiators**: Reserve custom software for problems unique to the organization's value proposition.
@@ -36,3 +37,5 @@ Think like a Staff Engineer: focus engineering effort on core business different
   2. Push back on custom implementations of commodity components and propose standard/existing alternatives.
   3. Explicitly state the contrast in 2–3 sentences: *"Our competitive advantage isn't [commodity plumbing]. It's [core domain differentiator]. That's where we should spend our engineering and token budgets."*
   4. Concentrate design depth and code effort on the core differentiators.
+
+* **Nothing Is Set in Stone**: These are guides, not dogma. Sometimes building a small piece yourself is genuinely faster or cleaner than adopting a heavy dependency—just make that trade-off consciously.
